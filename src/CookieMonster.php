@@ -236,6 +236,10 @@ class CookieMonster extends Widget
      */
     public function addCookieOption($name, $value)
     {
+        if ($value === null) {
+            return;
+        }
+
         $value = preg_replace("~^;? ?$name=~", '', trim($value));
         if ($value !== '') {
             if ($name === 'sameSite' && !in_array($value, ['strict', 'lax', 'none'])) {
@@ -799,6 +803,10 @@ class CookieMonster extends Widget
      */
     public function setCookieView($value)
     {
+        if ($value === null) {
+            return;
+        }
+
         $value = trim($value);
         if (!empty($value)) {
             $this->cookieView = $value;

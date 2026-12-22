@@ -25,5 +25,7 @@ class ExtendedCookieMonster extends CookieMonster
         $this->setHtmlOptions(0, []);
         $this->setMode();
         $this->setStyle(0, []);
+
+        return '';
     }
 }

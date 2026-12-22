@@ -2,3 +2,4 @@
 /tests export-ignore
 /phpunit.xml.dist export-ignore
 /infection.json.dist export-ignore
+/phpstan.dist.neon export-ignore

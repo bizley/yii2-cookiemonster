@@ -14,6 +14,11 @@
             "email": "pawel@positive.codes"
         }
     ],
+    "scripts": {
+        "phpstan": "vendor/bin/phpstan",
+        "tests": "vendor/bin/phpunit",
+        "infection": "vendor/bin/infection"
+    },
     "require": {
         "php": ">=5.4",
         "yiisoft/yii2": "*"
@@ -22,7 +27,10 @@
         "infection/infection": "*",
         "php": ">=7.4",
         "phpunit/phpunit": "^9.5",
-        "roave/security-advisories": "dev-latest"
+        "roave/security-advisories": "dev-latest",
+        "phpstan/phpstan": "*",
+        "mspirkov/yii2-phpstan": "*",
+        "phpstan/phpstan-phpunit": "*"
     },
     "autoload": {
         "psr-4": {
