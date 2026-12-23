@@ -1,0 +1,18 @@
+includes:
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+    - vendor/mspirkov/yii2-phpstan/extension.neon
+
+parameters:
+    level: 5
+    treatPhpDocTypesAsCertain: false
+
+    paths:
+        - src
+        - tests
+
+    bootstrapFiles:
+        - vendor/yiisoft/yii2/Yii.php
+
+    mspirkovYii2:
+        enableAllRules: false
+        enableValidationRules: true

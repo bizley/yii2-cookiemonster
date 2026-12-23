@@ -103,7 +103,7 @@ class CookieMonsterTest extends TestCase
     {
         return [
             'empty string' => ['', []],
-            'null' => ['', []],
+            'null' => [null, []],
             'non-string' => [1, ['name' => '1']],
             'pattern 1' => ['name=a', ['name' => 'a']],
             'pattern 2' => [';name=a', ['name' => 'a']],
@@ -403,12 +403,12 @@ class CookieMonsterTest extends TestCase
                 ],
                 'params' => null,
             ],
-            FakeView::$params
+            FakeView::$viewParams
         );
         self::assertSame('bizley\cookiemonster\assets\CookieMonsterAsset', FakeView::$assetName);
         self::assertSame(
             ['CookieMonster.init({"path":"/","expires":30,"secure":false,"classOuter":"CookieMonsterBox","classInner":"","classButton":"CookieMonsterOk"});'],
-            FakeView::$js
+            FakeView::$registeredJs
         );
     }
 
@@ -460,12 +460,12 @@ class CookieMonsterTest extends TestCase
                 ],
                 'params' => null,
             ],
-            FakeView::$params
+            FakeView::$viewParams
         );
         self::assertSame('bizley\cookiemonster\assets\CookieMonsterAsset', FakeView::$assetName);
         self::assertSame(
             ['CookieMonster.init({"path":"/","expires":30,"secure":false,"classOuter":"CookieMonsterBox","classInner":"","classButton":"CookieMonsterOk"});'],
-            FakeView::$js
+            FakeView::$registeredJs
         );
     }
 
@@ -504,12 +504,12 @@ class CookieMonsterTest extends TestCase
                 ],
                 'params' => null,
             ],
-            FakeView::$params
+            FakeView::$viewParams
         );
         self::assertSame('bizley\cookiemonster\assets\CookieMonsterAsset', FakeView::$assetName);
         self::assertSame(
             ['CookieMonster.init({"path":"/","expires":30,"secure":false,"classOuter":"CookieMonsterBox","classInner":"","classButton":"CookieMonsterOk"});'],
-            FakeView::$js
+            FakeView::$registeredJs
         );
     }
 
@@ -555,7 +555,7 @@ class CookieMonsterTest extends TestCase
             ]
         );
         $cookie->run();
-        self::assertSame([$js], FakeView::$js);
+        self::assertSame([$js], FakeView::$registeredJs);
     }
 
     public function providerForContentParams()
@@ -642,7 +642,7 @@ class CookieMonsterTest extends TestCase
             ]
         );
         $cookie->run();
-        self::assertSame($params, FakeView::$params['content']);
+        self::assertSame($params, FakeView::$viewParams['content']);
     }
 
     public function providerForOuterHtmlOptionsParams()
@@ -699,7 +699,7 @@ class CookieMonsterTest extends TestCase
             ]
         );
         $cookie->run();
-        self::assertSame($params, FakeView::$params['outerHtmlOptions']);
+        self::assertSame($params, FakeView::$viewParams['outerHtmlOptions']);
     }
 
     public function providerForInnerHtmlOptionsParams()
@@ -756,7 +756,7 @@ class CookieMonsterTest extends TestCase
             ]
         );
         $cookie->run();
-        self::assertSame($params, FakeView::$params['innerHtmlOptions']);
+        self::assertSame($params, FakeView::$viewParams['innerHtmlOptions']);
     }
 
     public function providerForButtonHtmlOptionsParams()
@@ -813,7 +813,7 @@ class CookieMonsterTest extends TestCase
             ]
         );
         $cookie->run();
-        self::assertSame($params, FakeView::$params['buttonHtmlOptions']);
+        self::assertSame($params, FakeView::$viewParams['buttonHtmlOptions']);
     }
 
     public function testViewParamRun()
@@ -832,7 +832,7 @@ class CookieMonsterTest extends TestCase
     public function testProtectedMethods()
     {
         $cookie = new ExtendedCookieMonster(['view' => new FakeView()]);
-        self::assertNull($cookie->run());
+        self::assertSame('', $cookie->run());
     }
 
     public function testInitCookie()
@@ -850,7 +850,7 @@ class CookieMonsterTest extends TestCase
         $cookie->run();
         self::assertSame(
             ['CookieMonster.init({"path":"/","expires":30,"secure":false,"classOuter":"d.e","classInner":"a.b.c","classButton":"g.h"});'],
-            FakeView::$js
+            FakeView::$registeredJs
         );
     }
 }

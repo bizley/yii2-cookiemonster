@@ -4,25 +4,27 @@ namespace bizley\tests;
 
 use yii\web\View;
 
-class FakeView
+class FakeView extends View
 {
     public static $viewName;
-    public static $params;
+    public static $viewParams;
     public static $assetName;
-    public static $js = [];
+    public static $registeredJs = [];
 
-    public function __construct()
+    public function __construct($config = [])
     {
         static::$viewName = null;
-        static::$params = null;
+        static::$viewParams = null;
         static::$assetName = null;
-        static::$js = [];
+        static::$registeredJs = [];
+
+        parent::__construct($config);
     }
 
     public function render($view, $params = [], $context = null)
     {
         static::$viewName = $view;
-        static::$params = $params;
+        static::$viewParams = $params;
 
         $view = new View();
         return $view->renderPhpFile(__DIR__ . '/../src/views/box.php', $params);
@@ -31,10 +33,12 @@ class FakeView
     public function registerAssetBundle($name, $position = null)
     {
         static::$assetName = $name;
+
+        return new $name();
     }
 
     public function registerJs($js, $position = View::POS_READY, $key = null)
     {
-        static::$js[] = $js;
+        static::$registeredJs[] = $js;
     }
 }
